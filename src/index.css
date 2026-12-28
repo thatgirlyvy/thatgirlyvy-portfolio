@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Brand colors, taken from the logo.
+   brand-800 is the logo teal (#17464F); ember-500 is the logo orange (#F0A03C).
+   They work like built-in Tailwind colors: bg-brand-700, text-ember-500, etc. */
+@theme {
+  --color-brand-50: #eef7f8;
+  --color-brand-100: #d4ecef;
+  --color-brand-200: #a9d6dd;
+  --color-brand-300: #76bac5;
+  --color-brand-400: #4c9aa7;
+  --color-brand-500: #327d8a;
+  --color-brand-600: #256572;
+  --color-brand-700: #1d535d;
+  --color-brand-800: #17464f;
+  --color-brand-900: #123a42;
+  --color-brand-950: #0a2328;
+
+  --color-ember-300: #f7c98d;
+  --color-ember-400: #f4b464;
+  --color-ember-500: #f0a03c;
+  --color-ember-600: #d9851f;
+}
+
+html {
+  scroll-padding-top: 4rem;
+}
