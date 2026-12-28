@@ -7,7 +7,7 @@ set -euo pipefail
 APP_ID="d2pp5w493qc46i"
 BRANCH="main"
 REGION="us-east-1"
-SITE_URL="https://${BRANCH}.${APP_ID}.amplifyapp.com"
+SITE_URL="https://thatgirlyvy.dev"
 
 cd "$(dirname "$0")/.."
 
