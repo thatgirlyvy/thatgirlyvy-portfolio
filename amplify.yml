@@ -1,0 +1,21 @@
+# AWS Amplify Hosting build settings: run on every push to main.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        # Vite 8 needs Node 20.19+; pin Node 22 on the build image.
+        - nvm install 22
+        - nvm use 22
+        - node -v
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
