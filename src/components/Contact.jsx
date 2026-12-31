@@ -13,12 +13,11 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-16">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <header className="max-w-2xl">
-          <p className={`font-mono text-sm font-medium ${accent.text}`}>Get In Touch</p>
           <h2
             id="contact-heading"
             className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl"
           >
-            Let&rsquo;s Build Something Together
+            Contact Me
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg">
             Recruiters, hiring managers, and collaborators: I&rsquo;d love to hear about

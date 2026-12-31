@@ -1,4 +1,4 @@
-import { ArrowRight, Mail } from 'lucide-react'
+import { ArrowRight, Cloud, Mail, Monitor, Server, Smartphone } from 'lucide-react'
 import { accent, scrollToHash } from '../theme'
 
 // Swap these placeholder links for your own.
@@ -8,7 +8,13 @@ const SOCIALS = [
   { label: 'Email', href: 'mailto:yvannaayuk@yahoo.com', Icon: Mail },
 ]
 
-const STACK = ['Flutter' , 'Java / Spring Boot', 'Angular', 'React JS / Native', 'Python', 'AWS']
+// Core stack, grouped by what each tool is used for.
+const STACK = [
+  { area: 'Mobile', Icon: Smartphone, tools: ['Flutter', 'React Native'] },
+  { area: 'Frontend', Icon: Monitor, tools: ['React', 'Angular'] },
+  { area: 'Backend', Icon: Server, tools: ['Java / Spring Boot', 'Python'] },
+  { area: 'Cloud', Icon: Cloud, tools: ['AWS'] },
+]
 
 export default function Hero() {
   return (
@@ -40,8 +46,8 @@ export default function Hero() {
             id="hero-heading"
             className="mt-3 text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl lg:text-6xl"
           >
-            Hi, I&rsquo;m Ayuk Yvanna Chelsea —{' '}
-            <span className="block text-zinc-500 dark:text-zinc-400">Software Engineer.</span>
+            Hi, I&rsquo;m Yvanna.{' '}
+            <span className="block text-zinc-500 dark:text-zinc-400">I build mobile and web apps.</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg">
@@ -90,32 +96,53 @@ export default function Hero() {
           </ul>
         </div>
 
-        {/* Right on desktop, below on mobile: core stack */}
+        {/* Right on desktop, below on mobile: core stack, grouped by area */}
         <aside
           aria-labelledby="stack-heading"
-          className="rounded-2xl border border-zinc-200 bg-white/70 p-6 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/60 sm:p-7"
+          className="rounded-2xl border border-zinc-200 bg-white/70 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/60"
         >
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-            <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-            <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+          <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-zinc-800 sm:px-7">
+            <h2
+              id="stack-heading"
+              className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+            >
+              Core stack
+            </h2>
+            <span className={`h-2 w-2 rounded-full ${accent.dot}`} aria-hidden="true" />
           </div>
-          <h2
-            id="stack-heading"
-            className="mt-5 font-mono text-xs font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
-          >
-            <span className={accent.text}>const</span> coreStack =
-          </h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {STACK.map((tech) => (
-              <li
-                key={tech}
-                className={`rounded-md px-3 py-1.5 font-mono text-xs font-medium ring-1 ring-inset sm:text-sm ${accent.soft}`}
+
+          <dl className="divide-y divide-zinc-100 dark:divide-zinc-800/70">
+            {STACK.map(({ area, Icon, tools }) => (
+              <div
+                key={area}
+                className="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/30 sm:px-7"
               >
-                {tech}
-              </li>
+                <span
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none ${accent.soft}`}
+                  aria-hidden="true"
+                >
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                    {area}
+                  </dt>
+                  <dd className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100 sm:text-base">
+                    {tools.map((tool, i) => (
+                      <span key={tool} className="inline-flex items-center gap-2">
+                        {i > 0 && (
+                          <span className="text-zinc-300 dark:text-zinc-600" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                        {tool}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              </div>
             ))}
-          </ul>
+          </dl>
         </aside>
       </div>
     </section>

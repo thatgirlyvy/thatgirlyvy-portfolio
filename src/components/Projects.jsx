@@ -7,7 +7,6 @@ export default function Projects() {
     <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-16">
       <div className="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
         <header className="max-w-2xl">
-          <p className={`font-mono text-sm font-medium ${accent.text}`}>Selected Work</p>
           <h2
             id="projects-heading"
             className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl"

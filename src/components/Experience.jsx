@@ -1,4 +1,4 @@
-import { Briefcase, Calendar, GraduationCap } from 'lucide-react'
+import { GraduationCap } from 'lucide-react'
 import { accent } from '../theme'
 import { education, experience } from '../data/portfolioData'
 
@@ -11,7 +11,6 @@ export default function Experience() {
     >
       <div className="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-24">
         <header>
-          <p className={`font-mono text-sm font-medium ${accent.text}`}>Career Path</p>
           <h2
             id="experience-heading"
             className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl"
@@ -37,14 +36,12 @@ export default function Experience() {
                     {role}
                   </h3>
                   {company && (
-                    <p className="mt-0.5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                      <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+                    <p className="mt-0.5 text-sm font-medium text-zinc-600 dark:text-zinc-400">
                       {company}
                     </p>
                   )}
                 </div>
-                <p className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                <p className="shrink-0 text-sm text-zinc-500 tabular-nums dark:text-zinc-400 sm:pt-1">
                   {dates}
                 </p>
               </div>
@@ -92,8 +89,7 @@ export default function Experience() {
               )}
             </div>
           </div>
-          <p className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-zinc-200 px-3 py-1 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400 sm:ml-12">
-            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+          <p className="shrink-0 text-sm text-zinc-500 tabular-nums dark:text-zinc-400 sm:ml-12">
             {education.dates}
           </p>
         </div>
